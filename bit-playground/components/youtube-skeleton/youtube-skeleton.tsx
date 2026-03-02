@@ -9,7 +9,10 @@ function SkeletonBox({ className }: { className?: string }) {
   return <div className={`skeleton-box ${className || ''}`} />;
 }
 
-export function YoutubeSkeleton({ rows = 2, columns = 3 }: YoutubeSkeletonProps) {
+export function YoutubeSkeleton({
+  rows = 2,
+  columns = 3,
+}: YoutubeSkeletonProps) {
   const cards = Array.from({ length: rows * columns });
 
   return (
@@ -197,7 +200,9 @@ export function YoutubeSkeleton({ rows = 2, columns = 3 }: YoutubeSkeletonProps)
       {/* NAVBAR */}
       <nav className="yt-navbar">
         <div className="menu-icon">
-          <span /><span /><span />
+          <span />
+          <span />
+          <span />
         </div>
         <div className="yt-logo">
           <div className="yt-logo-icon" />

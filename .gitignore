@@ -1,5 +1,9 @@
 node_modules/
 .next/
-.bit/
 *.log
+.env
+.env.local
+bit-components/node_modules/
+bit-playground/node_modules/
 bit-server/data/
+.bit/
