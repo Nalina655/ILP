@@ -1,0 +1,42 @@
+
+services:
+
+  bit-scope:
+
+    image: bitcli/bit-server:latest
+
+    container_name: my-scope
+
+    ports:
+
+      - "3000:3000"
+
+    environment:
+
+      SCOPE_PATH: /root/my-scope
+
+      NODE_OPTIONS: --max_old_space_size=4096
+
+    volumes:
+
+      - ./data/my-scope:/root/my-scope
+
+    command: >
+
+      sh -c "
+
+        if [ ! -d /root/my-scope/.bit ]; then
+
+          mkdir -p /root/my-scope &&
+
+          cd /root/my-scope &&
+
+          bit init --bare
+
+        fi &&
+
+        cd /root/my-scope &&
+
+        bit start
+
+      "
